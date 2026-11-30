@@ -40,11 +40,11 @@ Used to look up DCS's key binds and cockpit layouts when checking switch names a
 
 | Package | Version | Licence |
 |---|---|---|
-| [electron](https://github.com/electron/electron) | 44.7.0 | MIT |
-| [react](https://react.dev/) | 19.3.0 | MIT |
-| [react-dom](https://react.dev/) | 19.3.0 | MIT |
+| [electron](https://github.com/electron/electron) | 44.11.5 | MIT |
+| [react](https://react.dev/) | 19.3.1 | MIT |
+| [react-dom](https://react.dev/) | 19.3.1 | MIT |
 | [scheduler](https://react.dev/) | 0.28.0 | MIT |
-| [lucide-react](https://lucide.dev) | 1.52.0 | ISC |
+| [lucide-react](https://lucide.dev) | 1.57.0 | ISC |
 | [@elgato-stream-deck/webhid](https://github.com/julusian/node-elgato-stream-deck) | 7.8.0 | MIT |
 | [@elgato-stream-deck/core](https://github.com/julusian/node-elgato-stream-deck) | 7.8.0 | MIT |
 | [eventemitter3](https://github.com/primus/eventemitter3) | 5.0.4 | MIT |
@@ -198,7 +198,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>electron 44.7.0 (MIT)</summary>
+<details><summary>electron 44.11.5 (MIT)</summary>
 
 ```text
 Copyright (c) Electron contributors
@@ -226,7 +226,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 </details>
 
-<details><summary>react 19.3.0 (MIT)</summary>
+<details><summary>react 19.3.1 (MIT)</summary>
 
 ```text
 MIT License
@@ -254,7 +254,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>react-dom 19.3.0 (MIT)</summary>
+<details><summary>react-dom 19.3.1 (MIT)</summary>
 
 ```text
 MIT License
@@ -310,7 +310,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>lucide-react 1.52.0 (ISC)</summary>
+<details><summary>lucide-react 1.57.0 (ISC)</summary>
 
 ```text
 ISC License

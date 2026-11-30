@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Send, X } from 'lucide-react'
 import githubMark from './assets/github.svg'
 import coffeeMark from './assets/buymeacoffee.svg'
-import paypalMark from './assets/paypal.svg'
 import discordMark from './assets/discord.svg'
 import redditMark from './assets/reddit.svg'
 import githubSocialMark from './assets/github-mark.svg'
@@ -82,7 +81,7 @@ export default function SupportDialog({ onClose, appName, appLogo, appId, appVer
         <div className="support-buttons">
           {content.platforms.map(platform => <div className="donation-option" key={platform.id}>
             <button className={`donation-button ${platform.id === 'buymeacoffee' ? 'coffee' : platform.id}-button`} onClick={() => visit(platform.url)}>
-              {platform.id === 'paypal' ? <span className="paypal-mark" style={{ '--paypal-mark': `url("${paypalMark}")` }} aria-hidden="true" /> : <img src={platform.id === 'github' ? githubMark : coffeeMark} alt="" />}
+              <img src={platform.id === 'github' ? githubMark : coffeeMark} alt="" />
               <span>{platform.label}</span>
             </button><div className="donation-notes">{platform.notes.map(note => <span key={note}>{note}</span>)}</div>
           </div>)}
