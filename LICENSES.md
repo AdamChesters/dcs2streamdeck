@@ -30,28 +30,29 @@ Used to look up DCS's key binds and cockpit layouts when checking switch names a
 
 | Package | Version | Licence |
 |---|---|---|
-| [@elgato/streamdeck](https://github.com/elgatosf/streamdeck) | 3.0.2 | MIT |
-| [@elgato/schemas](https://github.com/elgatosf/streamdeck/tree/main/packages/schemas) | 0.5.2 | MIT |
-| [@elgato/utils](https://github.com/elgatosf/streamdeck/tree/main/packages/utils) | 0.6.1 | MIT |
-| [ws](https://github.com/websockets/ws) | 8.22.0 | MIT |
-| [zod](https://zod.dev) | 3.25.76 | MIT |
+| [@elgato/streamdeck](https://github.com/elgatosf/streamdeck) | 3.0.7 | MIT |
+| [@elgato/schemas](https://github.com/elgatosf/streamdeck/tree/main/packages/schemas) | 0.6.0 | MIT |
+| [@elgato/utils](https://github.com/elgatosf/streamdeck/tree/main/packages/utils) | 0.7.1 | MIT |
+| [@streamdeck/core](https://github.com/elgatosf/streamdeck/tree/main/packages/core) | 0.1.1 | MIT |
+| [ws](https://github.com/websockets/ws) | 8.23.1 | MIT |
+| [zod](https://zod.dev) | 4.6.7 | MIT |
 
 ## Standalone app (bundled into the app)
 
 | Package | Version | Licence |
 |---|---|---|
-| [electron](https://github.com/electron/electron) | 44.11.5 | MIT |
+| [electron](https://github.com/electron/electron) | 45.6.0 | MIT |
 | [react](https://react.dev/) | 19.3.1 | MIT |
 | [react-dom](https://react.dev/) | 19.3.1 | MIT |
 | [scheduler](https://react.dev/) | 0.28.0 | MIT |
-| [lucide-react](https://lucide.dev) | 1.57.0 | ISC |
-| [@elgato-stream-deck/webhid](https://github.com/julusian/node-elgato-stream-deck) | 7.8.0 | MIT |
-| [@elgato-stream-deck/core](https://github.com/julusian/node-elgato-stream-deck) | 7.8.0 | MIT |
+| [lucide-react](https://lucide.dev) | 1.86.0 | ISC |
+| [@elgato-stream-deck/webhid](https://github.com/julusian/node-elgato-stream-deck) | 7.9.0 | MIT |
+| [@elgato-stream-deck/core](https://github.com/julusian/node-elgato-stream-deck) | 7.9.0 | MIT |
 | [eventemitter3](https://github.com/primus/eventemitter3) | 5.0.4 | MIT |
 | [p-queue](https://github.com/sindresorhus/p-queue) | 6.6.2 | MIT |
 | [p-timeout](https://github.com/sindresorhus/p-timeout) | 3.2.0 | MIT |
 | [p-finally](https://github.com/sindresorhus/p-finally) | 1.0.0 | MIT |
-| [tslib](https://www.typescriptlang.org/) | 2.8.1 | 0BSD |
+| [tslib](https://www.typescriptlang.org/) | 2.9.1 | 0BSD |
 
 The standalone app installer also contains Electron's and Chromium's own licence files (`LICENSE.electron.txt`, `LICENSES.chromium.html`).
 
@@ -59,7 +60,7 @@ Build tools (not shipped): [Node.js](https://nodejs.org), [TypeScript](https://w
 
 ## Licence texts
 
-<details><summary>@elgato/streamdeck 3.0.2 (MIT)</summary>
+<details><summary>@elgato/streamdeck 3.0.7 (MIT)</summary>
 
 ```text
 MIT License
@@ -87,7 +88,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>@elgato/schemas 0.5.2 (MIT)</summary>
+<details><summary>@elgato/schemas 0.6.0 (MIT)</summary>
 
 ```text
 MIT License
@@ -115,7 +116,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>@elgato/utils 0.6.1 (MIT)</summary>
+<details><summary>@elgato/utils 0.7.1 (MIT)</summary>
 
 ```text
 MIT License
@@ -143,7 +144,35 @@ SOFTWARE.
 
 </details>
 
-<details><summary>ws 8.22.0 (MIT)</summary>
+<details><summary>@streamdeck/core 0.1.1 (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) Corsair Memory Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+<details><summary>ws 8.23.1 (MIT)</summary>
 
 ```text
 Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
@@ -170,7 +199,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 </details>
 
-<details><summary>zod 3.25.76 (MIT)</summary>
+<details><summary>zod 4.6.7 (MIT)</summary>
 
 ```text
 MIT License
@@ -198,7 +227,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>electron 44.11.5 (MIT)</summary>
+<details><summary>electron 45.6.0 (MIT)</summary>
 
 ```text
 Copyright (c) Electron contributors
@@ -310,7 +339,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>lucide-react 1.57.0 (ISC)</summary>
+<details><summary>lucide-react 1.86.0 (ISC)</summary>
 
 ```text
 ISC License
@@ -360,7 +389,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>@elgato-stream-deck/webhid 7.8.0 (MIT)</summary>
+<details><summary>@elgato-stream-deck/webhid 7.9.0 (MIT)</summary>
 
 ```text
 MIT License
@@ -388,7 +417,7 @@ SOFTWARE.
 
 </details>
 
-<details><summary>@elgato-stream-deck/core 7.8.0 (MIT)</summary>
+<details><summary>@elgato-stream-deck/core 7.9.0 (MIT)</summary>
 
 ```text
 MIT License
@@ -504,7 +533,7 @@ THE SOFTWARE.
 
 </details>
 
-<details><summary>tslib 2.8.1 (0BSD)</summary>
+<details><summary>tslib 2.9.1 (0BSD)</summary>
 
 ```text
 Copyright (c) Microsoft Corporation.

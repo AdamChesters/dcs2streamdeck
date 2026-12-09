@@ -7,19 +7,19 @@
   "author": "Adam Chesters",
   "main": "dist-electron/main.cjs",
   "devDependencies": {
-    "@elgato-stream-deck/webhid": "7.8.0",
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
+    "@elgato-stream-deck/webhid": "7.9.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.1.2",
-    "electron": "44.11.5",
-    "electron-builder": "26.17.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
-    "lucide-react": "1.57.0",
+    "lucide-react": "1.86.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.0.2",
-    "vite": "8.3.4"
+    "vite": "8.4.1"
   },
   "scripts": {
     "build": "vite build && node build-main.mjs",

@@ -12,12 +12,12 @@
     "record": "node tools/record.ts"
   },
   "dependencies": {
-    "@elgato/streamdeck": "3.0.2"
+    "@elgato/streamdeck": "3.0.7"
   },
   "devDependencies": {
-    "@elgato/cli": "1.10.2",
-    "@elgato/utils": "0.6.1",
-    "@types/node": "24.19.2",
+    "@elgato/cli": "1.10.6",
+    "@elgato/utils": "0.7.1",
+    "@types/node": "24.19.4",
     "esbuild": "0.28.2",
     "typescript": "7.0.2"
   }
