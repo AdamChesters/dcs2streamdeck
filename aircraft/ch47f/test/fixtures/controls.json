@@ -1,0 +1,604 @@
+{
+	"ARC-186": {
+		"ARC_186_PRESET": {
+			"category": "ARC-186",
+			"control_type": "discrete_dial",
+			"description": "Preset Channel Selector",
+			"identifier": "ARC_186_PRESET",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				}
+			],
+			"outputs": [
+				{
+					"address": 39936,
+					"address_mask_shift_identifier": "CH_47F_ARC_186_PRESET",
+					"description": "selector position",
+					"mask": 7936,
+					"max_value": 19,
+					"shift_by": 8,
+					"suffix": "_INT",
+					"type": "integer"
+				},
+				{
+					"address": 39946,
+					"address_identifier": "CH_47F_ARC_186_PRESET_A",
+					"description": "possible values: \" 1\" \" 2\" \" 3\" \" 4\" \" 5\" \" 6\" \" 7\" \" 8\" \" 9\" \"10\" \"11\" \"12\" \"13\" \"14\" \"15\" \"16\" \"17\" \"18\" \"19\" \"20\"",
+					"max_length": 2,
+					"suffix": "_STR",
+					"type": "string"
+				}
+			]
+		}
+	},
+	"CPLT Inboard MFD": {
+		"CPLT_MFD_IB_PWR": {
+			"category": "CPLT Inboard MFD",
+			"control_type": "selector",
+			"description": "Power Switch",
+			"identifier": "CPLT_MFD_IB_PWR",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 40924,
+					"address_mask_shift_identifier": "CH_47F_CPLT_MFD_IB_PWR",
+					"description": "selector position",
+					"mask": 3,
+					"max_value": 2,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"OFF",
+				"NVG",
+				"NORM"
+			]
+		}
+	},
+	"CPLT Instrument Panel": {
+		"CPLT_MASTER_CAUTION": {
+			"api_variant": "momentary_last_position",
+			"category": "CPLT Instrument Panel",
+			"control_type": "selector",
+			"description": "Master Caution Button",
+			"identifier": "CPLT_MASTER_CAUTION",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 40898,
+					"address_mask_identifier": "CH_47F_CPLT_MASTER_CAUTION_AM",
+					"address_mask_shift_identifier": "CH_47F_CPLT_MASTER_CAUTION",
+					"description": "selector position",
+					"mask": 64,
+					"max_value": 1,
+					"shift_by": 6,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"CPLT_MASTER_CAUTION_LIGHT": {
+			"category": "CPLT Instrument Panel",
+			"control_type": "analog_gauge",
+			"description": "Master Caution Lamp (Yellow)",
+			"identifier": "CPLT_MASTER_CAUTION_LIGHT",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 40908,
+					"address_identifier": "CH_47F_CPLT_MASTER_CAUTION_LIGHT_A",
+					"address_mask_shift_identifier": "CH_47F_CPLT_MASTER_CAUTION_LIGHT",
+					"description": "gauge position",
+					"mask": 65535,
+					"max_value": 65535,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Electrical Power Panel": {
+		"ELECTRICAL_APU": {
+			"category": "Electrical Power Panel",
+			"control_type": "selector",
+			"description": "APU",
+			"identifier": "ELECTRICAL_APU",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 41038,
+					"address_mask_shift_identifier": "CH_47F_ELECTRICAL_APU",
+					"description": "selector position",
+					"mask": 384,
+					"max_value": 2,
+					"shift_by": 7,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"OFF",
+				"RUN",
+				"START"
+			]
+		},
+		"ELECTRICAL_APU_READY": {
+			"category": "Electrical Power Panel",
+			"control_type": "analog_gauge",
+			"description": "APU RDY Lamp (Green)",
+			"identifier": "ELECTRICAL_APU_READY",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 41042,
+					"address_identifier": "CH_47F_ELECTRICAL_APU_READY_A",
+					"address_mask_shift_identifier": "CH_47F_ELECTRICAL_APU_READY",
+					"description": "gauge position",
+					"mask": 65535,
+					"max_value": 65535,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"ELECTRICAL_BATTERY": {
+			"category": "Electrical Power Panel",
+			"control_type": "selector",
+			"description": "Battery",
+			"identifier": "ELECTRICAL_BATTERY",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 41038,
+					"address_mask_identifier": "CH_47F_ELECTRICAL_BATTERY_AM",
+					"address_mask_shift_identifier": "CH_47F_ELECTRICAL_BATTERY",
+					"description": "selector position",
+					"mask": 64,
+					"max_value": 1,
+					"shift_by": 6,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"ELECTRICAL_GEN_1": {
+			"category": "Electrical Power Panel",
+			"control_type": "selector",
+			"description": "Generator 1 Switch",
+			"identifier": "ELECTRICAL_GEN_1",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 41038,
+					"address_mask_shift_identifier": "CH_47F_ELECTRICAL_GEN_1",
+					"description": "selector position",
+					"mask": 3,
+					"max_value": 2,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"TEST",
+				"OFF RESET",
+				"ON"
+			]
+		},
+		"ELECTRICAL_GEN_APU": {
+			"category": "Electrical Power Panel",
+			"control_type": "selector",
+			"description": "APU Generator Switch",
+			"identifier": "ELECTRICAL_GEN_APU",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 41038,
+					"address_mask_shift_identifier": "CH_47F_ELECTRICAL_GEN_APU",
+					"description": "selector position",
+					"mask": 48,
+					"max_value": 2,
+					"shift_by": 4,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"TEST",
+				"OFF RESET",
+				"ON"
+			]
+		}
+	},
+	"Emergency/Auxiliary Control Panel": {
+		"EMERG_AUX_ZEROIZE": {
+			"category": "Emergency/Auxiliary Control Panel",
+			"control_type": "selector",
+			"description": "Zeroize Switch",
+			"identifier": "EMERG_AUX_ZEROIZE",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 40524,
+					"address_mask_identifier": "CH_47F_EMERG_AUX_ZEROIZE_AM",
+					"address_mask_shift_identifier": "CH_47F_EMERG_AUX_ZEROIZE",
+					"description": "selector position",
+					"mask": 1024,
+					"max_value": 1,
+					"shift_by": 10,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"FADEC Panel": {
+		"FADEC_ENGINE_START": {
+			"category": "FADEC Panel",
+			"control_type": "selector",
+			"description": "Engine Start (1/2)",
+			"identifier": "FADEC_ENGINE_START",
+			"inputs": [
+				{
+					"description": "set the switch position -- 0 = held left/down, 1 = centered, 2 = held right/up",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 41044,
+					"address_mask_shift_identifier": "CH_47F_FADEC_ENGINE_START",
+					"description": "selector position",
+					"mask": 24,
+					"max_value": 2,
+					"shift_by": 3,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Gunner (L) Low Profile Audio Panel": {
+		"LG_LPCAP_CALL_LIGHT": {
+			"category": "Gunner (L) Low Profile Audio Panel",
+			"control_type": "led",
+			"description": "Call Button Light (Yellow)",
+			"identifier": "LG_LPCAP_CALL_LIGHT",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 40068,
+					"address_mask_identifier": "CH_47F_LG_LPCAP_CALL_LIGHT_AM",
+					"address_mask_shift_identifier": "CH_47F_LG_LPCAP_CALL_LIGHT",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 2048,
+					"max_value": 1,
+					"shift_by": 11,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"LG_LPCAP_R1_PUSH": {
+			"category": "Gunner (L) Low Profile Audio Panel",
+			"control_type": "selector",
+			"description": "FM1 Mute/Monitor",
+			"identifier": "LG_LPCAP_R1_PUSH",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 40042,
+					"address_mask_identifier": "CH_47F_LG_LPCAP_R1_PUSH_AM",
+					"address_mask_shift_identifier": "CH_47F_LG_LPCAP_R1_PUSH",
+					"description": "selector position",
+					"mask": 16,
+					"max_value": 1,
+					"shift_by": 4,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Hydraulic Control Panel": {
+		"HYD_RAMP_EMER": {
+			"category": "Hydraulic Control Panel",
+			"control_type": "selector",
+			"description": "Ramp Emergency",
+			"identifier": "HYD_RAMP_EMER",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 41044,
+					"address_mask_shift_identifier": "CH_47F_HYD_RAMP_EMER",
+					"description": "selector position",
+					"mask": 49152,
+					"max_value": 2,
+					"shift_by": 14,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"UP",
+				"HOLD",
+				"DOWN"
+			]
+		}
+	},
+	"PLT Inboard MFD": {
+		"PLT_MFD_IB_PWR": {
+			"category": "PLT Inboard MFD",
+			"control_type": "selector",
+			"description": "Power Switch",
+			"identifier": "PLT_MFD_IB_PWR",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 40918,
+					"address_mask_shift_identifier": "CH_47F_PLT_MFD_IB_PWR",
+					"description": "selector position",
+					"mask": 768,
+					"max_value": 2,
+					"shift_by": 8,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"OFF",
+				"NVG",
+				"NORM"
+			]
+		}
+	},
+	"PLT Instrument Panel": {
+		"PLT_MASTER_CAUTION": {
+			"api_variant": "momentary_last_position",
+			"category": "PLT Instrument Panel",
+			"control_type": "selector",
+			"description": "Master Caution Button",
+			"identifier": "PLT_MASTER_CAUTION",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 40898,
+					"address_mask_identifier": "CH_47F_PLT_MASTER_CAUTION_AM",
+					"address_mask_shift_identifier": "CH_47F_PLT_MASTER_CAUTION",
+					"description": "selector position",
+					"mask": 32,
+					"max_value": 1,
+					"shift_by": 5,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"PLT_MASTER_CAUTION_LIGHT": {
+			"category": "PLT Instrument Panel",
+			"control_type": "analog_gauge",
+			"description": "Master Caution Lamp (Yellow)",
+			"identifier": "PLT_MASTER_CAUTION_LIGHT",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 40904,
+					"address_identifier": "CH_47F_PLT_MASTER_CAUTION_LIGHT_A",
+					"address_mask_shift_identifier": "CH_47F_PLT_MASTER_CAUTION_LIGHT",
+					"description": "gauge position",
+					"mask": 65535,
+					"max_value": 65535,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Seat": {
+		"SEAT_POSITION": {
+			"category": "Seat",
+			"control_type": "metadata",
+			"description": "Player's current seat position (0 = Pilot, 1 = Copilot)",
+			"identifier": "SEAT_POSITION",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 41146,
+					"address_mask_identifier": "CH_47F_SEAT_POSITION_AM",
+					"address_mask_shift_identifier": "CH_47F_SEAT_POSITION",
+					"description": "Player's current seat position (0 = Pilot, 1 = Copilot)",
+					"mask": 32768,
+					"max_value": 1,
+					"shift_by": 15,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Troop Warn/Heating/Wiper Control Panel": {
+		"TROOP_JUMP_LIGHT_GREEN": {
+			"category": "Troop Warn/Heating/Wiper Control Panel",
+			"control_type": "analog_gauge",
+			"description": "Jump Light GREEN Lamp (Green)",
+			"identifier": "TROOP_JUMP_LIGHT_GREEN",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 41032,
+					"address_identifier": "CH_47F_TROOP_JUMP_LIGHT_GREEN_A",
+					"address_mask_shift_identifier": "CH_47F_TROOP_JUMP_LIGHT_GREEN",
+					"description": "gauge position",
+					"mask": 65535,
+					"max_value": 65535,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"TROOP_JUMP_LIGHT_RED": {
+			"category": "Troop Warn/Heating/Wiper Control Panel",
+			"control_type": "analog_gauge",
+			"description": "Jump Light RED Lamp (Green)",
+			"identifier": "TROOP_JUMP_LIGHT_RED",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 41034,
+					"address_identifier": "CH_47F_TROOP_JUMP_LIGHT_RED_A",
+					"address_mask_shift_identifier": "CH_47F_TROOP_JUMP_LIGHT_RED",
+					"description": "gauge position",
+					"mask": 65535,
+					"max_value": 65535,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	}
+}

@@ -14,7 +14,7 @@
 
 Sync Stream Deck keys, lights and dials to what your aircraft is actually doing in DCS World. Live updating. 
 
-Two ways to run this. Both cover every supported aircraft (F/A-18C, F-16C, AH-64D, A-10C, Ka-50): each key picks its aircraft, and new keys start on the aircraft DCS is flying.
+Two ways to run this. Both cover every supported aircraft (F/A-18C, F-16C, AH-64D, A-10C, Ka-50, CH-47F, OH-58D, F-15E): each key picks its aircraft, and new keys start on the aircraft DCS is flying.
 - **Stream Deck plugin: Fully integrated.** Installs into Elgato's Stream Deck app, with your other plugins, profiles and pages.
 - **Standalone Desktop app: Lightweight** Standalone app, cannot be run with Elgato's software. Drives your deck directly. Same VR copy as the plugin, plus a popout deck window.
 - **There are dependencies** You need DCS-Bios installed. 
@@ -32,8 +32,9 @@ The DCS Streamdeck projects I tried had gone quiet. Most no longer worked with t
 - **DCS Switches**: any switch, button or lever. Shows its real position (ARM/SAFE, START 1/OFF/START 2) and can light up from its own cockpit light.
 - **DCS Caution/status Lights**: caution and warning lights in their cockpit colours, plus combined indicators: AOA indexer and landing gear, and on the Hornet also flaps and L BAR.
 - **DCS Dials** (Stream Deck +): turn to set brightness and volume knobs; press to step through a list. Presets for each aircraft's displays and cockpit lighting.
-- **AH-64D Apache** (new, not yet tested in DCS): both seats. A control both seats have is listed once and works from the seat you are in.
-- **A-10C / A-10C II and Ka-50 Black Shark** (new, not yet tested in DCS): tell us which switches read or move the wrong way.
+- **CH-47F Chinook, OH-58D Kiowa Warrior and F-15E Strike Eagle** are new in 0.7.0 and **untested in DCS**. Use DCS-BIOS 0.11.9 or newer. Shared Chinook controls follow the pilot or copilot. On the Kiowa and Strike Eagle, pick the panel for your seat. Chinook circuit breaker collars [can show the wrong state](https://github.com/DCS-Skunkworks/dcs-bios/issues/1126).
+- **AH-64D Apache** (not yet tested in DCS): both seats. A control both seats have is listed once and works from the seat you are in.
+- **A-10C / A-10C II and Ka-50 Black Shark** (not yet tested in DCS): tell us which switches read or move the wrong way.
 - **VR**: a live copy of the deck in OpenKneeboard (1.9 or later). Click **Add to OpenKneeboard** in any key's settings or the app's Settings, and OpenKneeboard adds a dcs2streamdeck tab. Or add a Web Dashboard tab at `http://127.0.0.1:31730/`. See your streamdeck mirrored in VR. Finally. 
 - **Decks**: made for every Stream Deck with screen keys (tested on the Stream Deck +). The VR copy and the app take your deck's shape and shrink to fit. Stream Deck Neo: its info bar shows the aircraft and the time (experimental: tell us how it works).
 

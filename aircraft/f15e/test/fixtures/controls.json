@@ -1,0 +1,503 @@
+{
+	"Front Air Condition": {
+		"F_AC_AUTO_MAN_OFF": {
+			"category": "Front Air Condition",
+			"control_type": "selector",
+			"description": "FRONT Air Condition",
+			"identifier": "F_AC_AUTO_MAN_OFF",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 37860,
+					"address_mask_shift_identifier": "F_15E_F_AC_AUTO_MAN_OFF",
+					"description": "selector position",
+					"mask": 24576,
+					"max_value": 2,
+					"shift_by": 13,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"Auto",
+				"Manual",
+				"Off"
+			]
+		},
+		"F_AC_MAX_NORM_MIN": {
+			"category": "Front Air Condition",
+			"control_type": "selector",
+			"description": "FRONT Air Condition",
+			"identifier": "F_AC_MAX_NORM_MIN",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 37862,
+					"address_mask_shift_identifier": "F_15E_F_AC_MAX_NORM_MIN",
+					"description": "selector position",
+					"mask": 3,
+					"max_value": 2,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"Max",
+				"Norm",
+				"Min"
+			]
+		}
+	},
+	"Front Armament Panel": {
+		"F_ARM_MASTER_ARM": {
+			"category": "Front Armament Panel",
+			"control_type": "selector",
+			"description": "FRONT Armament Panel Master Arm",
+			"identifier": "F_ARM_MASTER_ARM",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 37658,
+					"address_mask_identifier": "F_15E_F_ARM_MASTER_ARM_AM",
+					"address_mask_shift_identifier": "F_15E_F_ARM_MASTER_ARM",
+					"description": "selector position",
+					"mask": 2048,
+					"max_value": 1,
+					"shift_by": 11,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Front HUD Control Panel": {
+		"F_HUD_D_A_N_MODE": {
+			"category": "Front HUD Control Panel",
+			"control_type": "selector",
+			"description": "FRONT HUD Mode Selector",
+			"identifier": "F_HUD_D_A_N_MODE",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 37394,
+					"address_mask_shift_identifier": "F_15E_F_HUD_D_A_N_MODE",
+					"description": "selector position",
+					"mask": 24,
+					"max_value": 2,
+					"shift_by": 3,
+					"suffix": "",
+					"type": "integer"
+				}
+			],
+			"positions": [
+				"DAY",
+				"AUTO",
+				"NIGHT"
+			]
+		}
+	},
+	"Front Landing Gear Panel": {
+		"F_LG_GEAR": {
+			"category": "Front Landing Gear Panel",
+			"control_type": "selector",
+			"description": "FRONT Landing Gear Lever",
+			"identifier": "F_LG_GEAR",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 37660,
+					"address_mask_identifier": "F_15E_F_LG_GEAR_AM",
+					"address_mask_shift_identifier": "F_15E_F_LG_GEAR",
+					"description": "selector position",
+					"mask": 16,
+					"max_value": 1,
+					"shift_by": 4,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Front Landing Gear Panel Lights": {
+		"F_LG_LEFT_G_L": {
+			"category": "Front Landing Gear Panel Lights",
+			"control_type": "led",
+			"description": "FRONT Langing Gear LEFT Light (green)",
+			"identifier": "F_LG_LEFT_G_L",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 37660,
+					"address_mask_identifier": "F_15E_F_LG_LEFT_G_L_AM",
+					"address_mask_shift_identifier": "F_15E_F_LG_LEFT_G_L",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 2048,
+					"max_value": 1,
+					"shift_by": 11,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"F_LG_LEFT_R_L": {
+			"category": "Front Landing Gear Panel Lights",
+			"control_type": "led",
+			"description": "FRONT Langing Gear LEFT Light (red)",
+			"identifier": "F_LG_LEFT_R_L",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 37660,
+					"address_mask_identifier": "F_15E_F_LG_LEFT_R_L_AM",
+					"address_mask_shift_identifier": "F_15E_F_LG_LEFT_R_L",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 1024,
+					"max_value": 1,
+					"shift_by": 10,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Front Left MPD": {
+		"F_MPD_L_BRIGHT": {
+			"category": "Front Left MPD",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "FRONT Left MPD Brightness Control",
+			"identifier": "F_MPD_L_BRIGHT",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 37798,
+					"address_mask_shift_identifier": "F_15E_F_MPD_L_BRIGHT",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 48,
+					"max_value": 2,
+					"shift_by": 4,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Front Misc": {
+		"F_HOOK": {
+			"category": "Front Misc",
+			"control_type": "selector",
+			"description": "FRONT Arresting Hook Handle",
+			"identifier": "F_HOOK",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 37666,
+					"address_mask_identifier": "F_15E_F_HOOK_AM",
+					"address_mask_shift_identifier": "F_15E_F_HOOK",
+					"description": "selector position",
+					"mask": 64,
+					"max_value": 1,
+					"shift_by": 6,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"F_MASTER_CAUTION_BTN": {
+			"api_variant": "momentary_last_position",
+			"category": "Front Misc",
+			"control_type": "selector",
+			"description": "FRONT Master Caution Button",
+			"identifier": "F_MASTER_CAUTION_BTN",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 37666,
+					"address_mask_identifier": "F_15E_F_MASTER_CAUTION_BTN_AM",
+					"address_mask_shift_identifier": "F_15E_F_MASTER_CAUTION_BTN",
+					"description": "selector position",
+					"mask": 1024,
+					"max_value": 1,
+					"shift_by": 10,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Front Throttle Quadrant": {
+		"F_TQ_RDR_TRIM": {
+			"category": "Front Throttle Quadrant",
+			"control_type": "selector",
+			"description": "FRONT Throttle Rudder Trim Switch",
+			"identifier": "F_TQ_RDR_TRIM",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 37808,
+					"address_mask_shift_identifier": "F_15E_F_TQ_RDR_TRIM",
+					"description": "selector position",
+					"mask": 6144,
+					"max_value": 2,
+					"shift_by": 11,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Front Warn, Caution and IndicatorLights": {
+		"F_MASTER_CAUTION_L": {
+			"category": "Front Warn, Caution and IndicatorLights",
+			"control_type": "led",
+			"description": "FRONT MASTER CAUTION Light (yellow)",
+			"identifier": "F_MASTER_CAUTION_L",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 38302,
+					"address_mask_identifier": "F_15E_F_MASTER_CAUTION_L_AM",
+					"address_mask_shift_identifier": "F_15E_F_MASTER_CAUTION_L",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 16384,
+					"max_value": 1,
+					"shift_by": 14,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Rear Misc": {
+		"R_HOOK": {
+			"category": "Rear Misc",
+			"control_type": "selector",
+			"description": "REAR Arresting Hook Handle",
+			"identifier": "R_HOOK",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 38236,
+					"address_mask_identifier": "F_15E_R_HOOK_AM",
+					"address_mask_shift_identifier": "F_15E_R_HOOK",
+					"description": "selector position",
+					"mask": 1,
+					"max_value": 1,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Rear Right MPCD": {
+		"R_MPCD_R_CONT": {
+			"category": "Rear Right MPCD",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "REAR Right MPCD Contrast Control",
+			"identifier": "R_MPCD_R_CONT",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 38248,
+					"address_mask_shift_identifier": "F_15E_R_MPCD_R_CONT",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 1536,
+					"max_value": 2,
+					"shift_by": 9,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"R_MPCD_R_PW": {
+			"category": "Rear Right MPCD",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "REAR Right MPCD Power Switch",
+			"identifier": "R_MPCD_R_PW",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 38248,
+					"address_mask_shift_identifier": "F_15E_R_MPCD_R_PW",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 96,
+					"max_value": 2,
+					"shift_by": 5,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Rear TPOD Panel": {
+		"R_TGP_LASER": {
+			"category": "Rear TPOD Panel",
+			"control_type": "selector",
+			"description": "REAR TGP Laser Switch SAFE/ARM",
+			"identifier": "R_TGP_LASER",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 38254,
+					"address_mask_identifier": "F_15E_R_TGP_LASER_AM",
+					"address_mask_shift_identifier": "F_15E_R_TGP_LASER",
+					"description": "selector position",
+					"mask": 1,
+					"max_value": 1,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	}
+}

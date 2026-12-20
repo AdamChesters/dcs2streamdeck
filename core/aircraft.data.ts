@@ -4,10 +4,13 @@
  */
 import * as a10c from "../aircraft/a10c/aircraft.ts";
 import * as ah64d from "../aircraft/ah64d/aircraft.ts";
+import * as ch47f from "../aircraft/ch47f/aircraft.ts";
+import * as f15e from "../aircraft/f15e/aircraft.ts";
 import * as f16c from "../aircraft/f16c/aircraft.ts";
 import * as fa18c from "../aircraft/fa18c/aircraft.ts";
 import * as ka50 from "../aircraft/ka50/aircraft.ts";
-import type { LampColour, LeverEnd, Seats } from "./dcsbios/controls.ts";
+import * as oh58d from "../aircraft/oh58d/aircraft.ts";
+import type { Control, LampColour, LeverEnd, Seats } from "./dcsbios/controls.ts";
 
 export type AircraftData = {
 	AIRCRAFT: {
@@ -20,6 +23,8 @@ export type AircraftData = {
 		readonly name: string;
 		readonly fullName: string;
 	};
+	/** Correct module-specific control metadata before inferring modes and lamps. */
+	prepareControl?(control: Control): void;
 	KNOWN_LAMPS: Record<string, string>;
 	POSITION_NAMES: Record<string, string[]>;
 	HIGH_END_OF_THREE: "up" | "down";
@@ -34,6 +39,8 @@ export type AircraftData = {
 	SPRING_LOADED?: Record<string, { from: number[]; rest?: number }>;
 	/** Knobs that spring back to the middle like a thumb stick (DCS-BIOS gives them as knobs): low and high end names. */
 	CENTRED?: Record<string, [string, string]>;
+	/** Keep spring-loaded inputs off dials that have no release event. */
+	SPRING_KEYS_ONLY?: boolean;
 	SEATS?: Seats;
 };
 
@@ -47,7 +54,7 @@ export const PRODUCT = {
 	mirrorPort: 31730,
 } as const;
 
-export const AIRCRAFT_LIST: readonly AircraftData[] = [fa18c, f16c, ah64d, a10c, ka50];
+export const AIRCRAFT_LIST: readonly AircraftData[] = [fa18c, f16c, ah64d, a10c, ka50, ch47f, oh58d, f15e];
 
 /** Keys saved before 0.4.0 have no aircraft setting: they came from the F/A-18C plugin. */
 export const DEFAULT_AIRCRAFT: AircraftData = fa18c;

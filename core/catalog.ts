@@ -46,7 +46,8 @@ const words = (id: string) => id.split("_").filter((w) => w && !NOISE.has(w));
  */
 export function suggestLamp(control: Control, controls: ControlMap): string | undefined {
 	const known = control.knownLamp;
-	if (known && controls.has(known)) return known;
+	// A module may explicitly opt out of fuzzy matches (e.g. every radio shares a panel prefix).
+	if (known !== undefined) return known && controls.has(known) ? known : undefined;
 	if (control.control_type === "led" || control.inputs.length === 0) return undefined;
 	const mine = new Set(words(control.identifier));
 	let best: string | undefined;
@@ -98,7 +99,8 @@ export function catalog(controls: ControlMap): PickerItem[] {
 				order: leverOrder(c),
 				maxValue: max,
 				key: c.inputs.length > 0,
-				dial: Boolean(input(c, "variable_step")) || (set !== undefined && set.max_value >= 2),
+				dial: !c.keyOnly && (Boolean(input(c, "variable_step")) ||
+					(set ? set.max_value >= 2 : Boolean(input(c, "fixed_step")))),
 				led: c.control_type === "led",
 				lamp: suggestLamp(c, controls),
 				...(c.inputs.length > 0 && {

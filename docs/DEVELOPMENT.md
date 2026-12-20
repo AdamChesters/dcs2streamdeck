@@ -24,11 +24,17 @@ npm run pack      # writes dist/dcs2streamdeck-<version>.streamDeckPlugin
   built folder once: `streamdeck link dist/com.adamchesters.dcs2streamdeck.sdPlugin`.
 - `app/`: the standalone desktop app (see below).
 
+The CH-47F, OH-58D and F-15E modules report `CH-47Fbl1`, `OH58D` and `F-15ESE` in flight.
+The Kiowa and Strike Eagle keep separate crew panels. Their DCS-BIOS 0.11.9 profiles have no seat output.
+The optional `prepareControl` runs after seat merging. Use it for module-specific metadata, such as
+dimmable lamps listed as gauges. Set `knownLamp` to null to limit lamp suggestions to explicit pairs.
+Use `SPRING_KEYS_ONLY` to keep controls that need a release out of the dial picker.
+
 Each key and dial saves its aircraft (`aircraft` setting). Keys without one were made with
 the F/A-18C plugin before 0.4.0 and stay F/A-18C keys; a new key starts on the aircraft DCS is
 flying. Keys of another aircraft stay dark and show its name.
 
-Two-seat aircraft (AH-64D) set `SEATS` in their data: a control both seats have (`PLT_KU_ENT`,
+Aircraft with a player seat output (AH-64D and CH-47F) set `SEATS` in their data: a control both seats have (`PLT_KU_ENT`,
 `CPG_KU_ENT`) is listed once (`KU_ENT`) and reads and sends as the seat DCS-BIOS says the player
 is in (`SEAT_POSITION`). A control only one seat has keeps its identifier. If DCS calls the
 aircraft something other than the DCS-BIOS module, `dcsName` says what (`AH-64D_BLK_II`). One module

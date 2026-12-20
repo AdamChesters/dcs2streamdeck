@@ -1,0 +1,356 @@
+{
+	"Armament Control Panel": {
+		"ARMAMENT_ARMED": {
+			"category": "Armament Control Panel",
+			"control_type": "led",
+			"description": "ARMED Lamp (white)",
+			"identifier": "ARMAMENT_ARMED",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 35398,
+					"address_mask_identifier": "OH_58D_ARMAMENT_ARMED_AM",
+					"address_mask_shift_identifier": "OH_58D_ARMAMENT_ARMED",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 256,
+					"max_value": 1,
+					"shift_by": 8,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"ARMAMENT_MASTER_ARM": {
+			"category": "Armament Control Panel",
+			"control_type": "selector",
+			"description": "Master Switch",
+			"identifier": "ARMAMENT_MASTER_ARM",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35398,
+					"address_mask_shift_identifier": "OH_58D_ARMAMENT_MASTER_ARM",
+					"description": "selector position",
+					"mask": 24,
+					"max_value": 2,
+					"shift_by": 3,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"CMWS": {
+		"CMWS_ON_OFF_TEST": {
+			"category": "CMWS",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "On/Off/Test Knob",
+			"identifier": "CMWS_ON_OFF_TEST",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35966,
+					"address_mask_shift_identifier": "OH_58D_CMWS_ON_OFF_TEST",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 768,
+					"max_value": 2,
+					"shift_by": 8,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Cyclic (Pilot)": {
+		"PLT_CYCLIC_DISPLAY_SELECT_LR": {
+			"category": "Cyclic (Pilot)",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "Display Select Switch Left/Right",
+			"identifier": "PLT_CYCLIC_DISPLAY_SELECT_LR",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35354,
+					"address_mask_shift_identifier": "OH_58D_PLT_CYCLIC_DISPLAY_SELECT_LR",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 12,
+					"max_value": 2,
+					"shift_by": 2,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Dashboard Buttons": {
+		"DASH_FADEC": {
+			"api_variant": "momentary_last_position",
+			"category": "Dashboard Buttons",
+			"control_type": "selector",
+			"description": "FADEC Auto/Manual Switch",
+			"identifier": "DASH_FADEC",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 35926,
+					"address_mask_identifier": "OH_58D_DASH_FADEC_AM",
+					"address_mask_shift_identifier": "OH_58D_DASH_FADEC",
+					"description": "selector position",
+					"mask": 1024,
+					"max_value": 1,
+					"shift_by": 10,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"DASH_FADEC_AUTO": {
+			"category": "Dashboard Buttons",
+			"control_type": "led",
+			"description": "FADEC AUTO Lamp (green)",
+			"identifier": "DASH_FADEC_AUTO",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 35926,
+					"address_mask_identifier": "OH_58D_DASH_FADEC_AUTO_AM",
+					"address_mask_shift_identifier": "OH_58D_DASH_FADEC_AUTO",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 4096,
+					"max_value": 1,
+					"shift_by": 12,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"DASH_FADEC_MAN": {
+			"category": "Dashboard Buttons",
+			"control_type": "led",
+			"description": "FADEC MAN Lamp (yellow)",
+			"identifier": "DASH_FADEC_MAN",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 35926,
+					"address_mask_identifier": "OH_58D_DASH_FADEC_MAN_AM",
+					"address_mask_shift_identifier": "OH_58D_DASH_FADEC_MAN",
+					"description": "0 if light is off, 1 if light is on",
+					"mask": 8192,
+					"max_value": 1,
+					"shift_by": 13,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"MFD (Copilot)": {
+		"MFD_CPLT_BRIGHTNESS": {
+			"category": "MFD (Copilot)",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "Brightness",
+			"identifier": "MFD_CPLT_BRIGHTNESS",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35792,
+					"address_mask_shift_identifier": "OH_58D_MFD_CPLT_BRIGHTNESS",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 6144,
+					"max_value": 2,
+					"shift_by": 11,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"MFD (Pilot)": {
+		"MFD_PLT_BRIGHTNESS": {
+			"category": "MFD (Pilot)",
+			"control_type": "3Pos_2Command_Switch_OpenClose",
+			"description": "Brightness",
+			"identifier": "MFD_PLT_BRIGHTNESS",
+			"inputs": [
+				{
+					"description": "set the switch position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35420,
+					"address_mask_shift_identifier": "OH_58D_MFD_PLT_BRIGHTNESS",
+					"description": "switch position -- 0 = Down, 1 = Mid,  2 = Up",
+					"mask": 49152,
+					"max_value": 2,
+					"shift_by": 14,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"MPD": {
+		"MPD_SEL_1": {
+			"category": "MPD",
+			"control_type": "metadata",
+			"description": "Battery/Starter Voltage Chiclet (green)",
+			"identifier": "MPD_SEL_1",
+			"inputs": [],
+			"outputs": [
+				{
+					"address": 35634,
+					"address_identifier": "OH_58D_MPD_SEL_1_A",
+					"address_mask_shift_identifier": "OH_58D_MPD_SEL_1",
+					"description": "Battery/Starter Voltage Chiclet (green)",
+					"mask": 65535,
+					"max_value": 65535,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	},
+	"Overhead Console (Front)": {
+		"FRONT_OVERHEAD_AC_GEN": {
+			"category": "Overhead Console (Front)",
+			"control_type": "selector",
+			"description": "AC Generator Switch",
+			"identifier": "FRONT_OVERHEAD_AC_GEN",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 1
+				},
+				{
+					"argument": "TOGGLE",
+					"description": "Toggle switch state",
+					"interface": "action"
+				}
+			],
+			"outputs": [
+				{
+					"address": 35348,
+					"address_mask_identifier": "OH_58D_FRONT_OVERHEAD_AC_GEN_AM",
+					"address_mask_shift_identifier": "OH_58D_FRONT_OVERHEAD_AC_GEN",
+					"description": "selector position",
+					"mask": 2048,
+					"max_value": 1,
+					"shift_by": 11,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"FRONT_OVERHEAD_BATT_1": {
+			"category": "Overhead Console (Front)",
+			"control_type": "selector",
+			"description": "Battery 1 Switch",
+			"identifier": "FRONT_OVERHEAD_BATT_1",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35350,
+					"address_mask_shift_identifier": "OH_58D_FRONT_OVERHEAD_BATT_1",
+					"description": "selector position",
+					"mask": 3,
+					"max_value": 2,
+					"shift_by": 0,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		},
+		"FRONT_OVERHEAD_DC_GEN": {
+			"category": "Overhead Console (Front)",
+			"control_type": "selector",
+			"description": "DC Generator Switch",
+			"identifier": "FRONT_OVERHEAD_DC_GEN",
+			"inputs": [
+				{
+					"description": "switch to previous or next state",
+					"interface": "fixed_step"
+				},
+				{
+					"description": "set position",
+					"interface": "set_state",
+					"max_value": 2
+				}
+			],
+			"outputs": [
+				{
+					"address": 35348,
+					"address_mask_shift_identifier": "OH_58D_FRONT_OVERHEAD_DC_GEN",
+					"description": "selector position",
+					"mask": 12288,
+					"max_value": 2,
+					"shift_by": 12,
+					"suffix": "",
+					"type": "integer"
+				}
+			]
+		}
+	}
+}

@@ -19,6 +19,7 @@ import {
 	pushValue,
 	releaseArgument,
 	RESTING,
+	restOf,
 	rotateArguments,
 	stepInterval,
 	stripColour,
@@ -153,7 +154,7 @@ function switchGlyph(c: Control, value: number | undefined): Glyph | undefined {
 	// Knobs turn clockwise to their highest position, unless the aircraft data says otherwise.
 	const turned = c.rotary === "ccw" && value !== undefined ? max - value : (value ?? 0);
 	if (isMomentary(c)) return { kind: "button", pressed: value === 1 };
-	if (max === 1 && /_(COVER|CVR)$/.test(c.identifier)) return { kind: "guard", open: value === 1 };
+	if (max === 1 && /_(COVER|CVR)(_[LR])?$/.test(c.identifier)) return { kind: "guard", open: value === 1 };
 	// 3-position knobs (DDI brightness: OFF/NIGHT/DAY) turn rather than flip.
 	if (max === 2 && (c.rotary || /\bknob\b/i.test(c.description))) return { kind: "rotary", position: turned, count: 3 };
 	if (max === 1 || max === 2) {
@@ -289,6 +290,8 @@ export function dialRotate(fn: DialFunction | undefined, ticks: number, lookup: 
 
 /** A switch is lit unless it is in its resting position (OFF, SAFE, RETRACT, NORM…), else unless at 0. */
 function isLit(c: Control, value: number): boolean {
+	if (c.unlit) return !c.unlit.includes(value);
+	if (c.springs?.length === 2) return value !== restOf(c);
 	const names = (c.positions ?? []).map((p) => p.toUpperCase());
 	for (const word of RESTING) {
 		const at = names.indexOf(word);

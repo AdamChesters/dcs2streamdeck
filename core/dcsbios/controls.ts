@@ -25,6 +25,8 @@ export type Control = {
 	inputs: ControlInput[];
 	outputs: ControlOutput[];
 	positions?: string[];
+	/** Values that leave a switch unlit when the label alone is ambiguous. */
+	unlit?: number[];
 	api_variant?: string;
 	/** A light's colour, where DCS-BIOS gives it as a field (AH-64D) rather than in the description. */
 	color?: string;
@@ -43,7 +45,9 @@ export type Control = {
 	/** From the aircraft data: the light's colour when its description gives none. */
 	knownColour?: LampColour;
 	/** From the aircraft data: this switch's own light. */
-	knownLamp?: string;
+	knownLamp?: string | null;
+	/** Controls that need a key release, such as a display rocker. */
+	keyOnly?: boolean;
 	/** From the aircraft data: the lever's special knob. */
 	leverKnob?: "wheel" | "hook";
 	/** From the aircraft data: a switch that turns rather than flips, and which way its highest position is. */
@@ -105,6 +109,7 @@ export function parseControls(json: unknown, aircraft: AircraftData): ControlMap
 	}
 	if (aircraft.SEATS) mergeSeats(map, aircraft.SEATS);
 	for (const c of map.values()) {
+		aircraft.prepareControl?.(c);
 		if (aircraft.KNOWN_PUSH_BUTTONS.includes(c.identifier)) c.pushButton = true;
 		if (aircraft.KNOWN_COLOURS[c.identifier]) c.knownColour = aircraft.KNOWN_COLOURS[c.identifier];
 		if (aircraft.KNOWN_LAMPS[c.identifier]) c.knownLamp = aircraft.KNOWN_LAMPS[c.identifier];
@@ -126,6 +131,7 @@ export function parseControls(json: unknown, aircraft: AircraftData): ControlMap
 		if (c && isKnob(c)) c.centred = [...ends];
 	}
 	for (const c of map.values()) {
+		if (aircraft.SPRING_KEYS_ONLY && (c.centred || c.springs?.length)) c.keyOnly = true;
 		const push = map.get(`${c.identifier}_PRESS`);
 		if (c.springs?.length && push && !push.seatVariant && push.inputs.length > 0) c.depress = push.identifier;
 	}
@@ -498,7 +504,7 @@ export function defaultKeyMode(control: Control): KeyMode {
 	if (isMomentary(control)) return "momentary";
 	if (input(control, "action")?.argument === "TOGGLE") return "toggle";
 	if (control.centred) return "push:high";
-	if (isKnob(control)) return "inc";
+	if (isKnob(control) || (!input(control, "set_state") && input(control, "fixed_step"))) return "inc";
 	// A rocker that springs back from every end: hold its first end (top or left).
 	if (control.springs?.length && latchedPositions(control).length === 0) {
 		const first = (leverOrder(control) ?? control.springs).find((v) => control.springs!.includes(v));

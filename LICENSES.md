@@ -9,7 +9,7 @@ It includes, is built on or refers to the projects below. Thank you to their aut
 |---|---|---|
 | [DCS-BIOS](https://github.com/DCS-Skunkworks/dcs-bios) (DCS-Skunkworks) | GPL-3.0 | Cockpit data and command interface. The plugin reads the control lists from your DCS-BIOS install at run time. The test fixtures in `aircraft/*/test/fixtures/` contain control definitions taken from DCS-BIOS. |
 | [DCS World](https://www.digitalcombatsimulator.com) (Eagle Dynamics) | Proprietary | The simulator. Switch position names follow its key binds. No DCS files are included. |
-| [Helios](https://github.com/HeliosVirtualCockpit/Helios) (Helios Virtual Cockpit) | GPL-3.0 | The A-10C and Ka-50 switch position names in `aircraft/a10c/` and `aircraft/ka50/` are taken from its DCS interfaces. |
+| [Helios](https://github.com/HeliosVirtualCockpit/Helios) (Helios Virtual Cockpit) | GPL-3.0 | The A-10C and Ka-50 switch position names in `aircraft/a10c/` and `aircraft/ka50/` are taken from its DCS interfaces. The CH-47F and F-15E profiles also use those interfaces to check switch names and values. |
 | [Elgato Stream Deck](https://docs.elgato.com/streamdeck/sdk/introduction/getting-started) | Elgato SDK terms | Stream Deck app and plugin interface. |
 | [OpenKneeboard](https://openkneeboard.com) (Fred Emmott) | OpenKneeboard Public License | Shows the VR mirror page in the headset (separate install). |
 
